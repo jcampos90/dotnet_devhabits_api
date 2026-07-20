@@ -1,0 +1,38 @@
+name: Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+env:
+  DOTNET_VERSION: "10.x"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+
+    defaults:
+      run:
+        working-directory: DevHabits
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: ${{ env.DOTNET_VERSION }}
+
+      - name: Restore
+        run: dotnet restore DevHabits.sln
+
+      - name: Build
+        run: dotnet build DevHabits.sln --configuration Release --no-restore
+
+      - name: Test
+        run: dotnet test DevHabits.sln --configuration Release --no-restore --no-build
+
+      - name: Publish
+        run: dotnet publish DevHabits.sln --configuration Release --no-restore --no-build
