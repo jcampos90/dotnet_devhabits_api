@@ -15,6 +15,17 @@
       OTEL_EXPORTER_OTLP_ENDPOINT: "http://devhabits.aspire-dashboard:18889"
       OTEL_EXPORTER_OTLP_PROTOCOL: "grpc"
     
+  devhabits.postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: DevHabits
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - ./containers/posgres_data:/var/lib/postgresql/data
+    ports:
+      - 5432:5432
+  
   devhabits.seq:
     image: datalust/seq:latest
     environment:
